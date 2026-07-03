@@ -49,7 +49,6 @@
     }
     .container { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
    
-    /* NEW BANNER – shared premium accounts */
     .premium-banner {
       position: relative; z-index: 3;
       background: #facc15; color: #1a1a1a;
@@ -64,7 +63,7 @@
    
     nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
     .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 22px; line-height: 1.1; }
-    .logo svg { flex-shrink: 0; } /* prism icon */
+    .logo svg { flex-shrink: 0; }
     .nav-links { display: flex; gap: 32px; align-items: center; }
     .nav-links a { color: #fff; text-decoration: none; font-size: 18px; }
     .nav-links a:hover { color: #67e8f9; }
@@ -119,6 +118,64 @@
     .feature-card h4 { font-size: 18px; margin-bottom: 8px; color: #67e8f9; }
     .feature-card p { font-size: 14px; color: #94a3b8; margin: 0; }
    
+    /* Added downloader section */
+    .downloader-section {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 32px;
+      margin: 40px 0;
+      border: 1px solid #1e293b;
+      text-align: center;
+    }
+    .downloader-section h3 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .downloader-section p {
+      color: #94a3b8;
+      margin-bottom: 24px;
+    }
+    .download-btn-large {
+      background: #06b6d4;
+      color: #062a33;
+      padding: 18px 48px;
+      font-size: 22px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .download-btn-large:hover {
+      background: #0891b2;
+      transform: scale(1.03);
+    }
+    .download-progress {
+      margin-top: 16px;
+      width: 100%;
+      max-width: 400px;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+      display: none;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .download-progress .bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6);
+      transition: width 0.3s;
+    }
+    .download-status {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+
     footer { position: relative; z-index: 2; background: #0a0f1f; padding: 32px; text-align: center; color: #64748b; font-size: 14px; }
     footer a { color: #94a3b8; text-decoration: underline; }
    
@@ -132,7 +189,7 @@
   </style>
 </head>
 <body>
-  <!-- BANNER: shared premium accounts -->
+  <!-- BANNER -->
   <div class="premium-banner">
     🎮 No premium account? No problem! We provide <strong>shared premium accounts</strong> – play on a real Minecraft account without paying a cent.
     <span>✨ Free for all users</span>
@@ -142,7 +199,6 @@
   <div class="container">
     <nav>
       <div class="logo">
-        <!-- ACTUAL PRISM LAUNCHER ICON — faceted 3D prism -->
         <svg width="42" height="42" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="topFace" x1="0" y1="0" x2="1" y2="1">
@@ -158,13 +214,9 @@
               <stop offset="100%" stop-color="#8b5cf6"/>
             </linearGradient>
           </defs>
-          <!-- Top face (hexagon) -->
           <polygon points="20,6 34,14 20,22 6,14" fill="url(#topFace)" stroke="#1e293b" stroke-width="0.5"/>
-          <!-- Left face -->
           <polygon points="6,14 20,22 20,36 6,28" fill="url(#leftFace)" stroke="#1e293b" stroke-width="0.5"/>
-          <!-- Right face -->
           <polygon points="20,22 34,14 34,28 20,36" fill="url(#rightFace)" stroke="#1e293b" stroke-width="0.5"/>
-          <!-- Bottom edge highlight (optional) -->
           <polygon points="6,28 20,36 34,28 20,30" fill="rgba(255,255,255,0.08)" />
         </svg>
         <div>Prism<br/>Launcher</div>
@@ -176,7 +228,7 @@
         <a href="#">Community</a>
       </div>
       <div class="nav-actions">
-        <a href="https://cold-eu-par-1.gofile.io/download/web/a3412fa7-b5b0-4684-94f8-f85a9041d501/prism%20launcher.exe" class="btn btn-download">Download</a>
+        <a href="#" class="btn btn-download" id="navDownloadBtn">Download</a>
         <a href="#" class="btn btn-donate">Donate</a>
       </div>
     </nav>
@@ -187,11 +239,10 @@
           A community-built Minecraft launcher for managing multiple instances, accounts, and mod setups.
           Built for tinkerers who like clean tools.
         </p>
-        <!-- Highlight box for cracked players -->
         <div class="highlight">
           <strong>💎 Cracked-friendly:</strong> We automatically rotate shared premium accounts, so you can join any server and play as if you own the game – <strong>completely free</strong>.
         </div>
-        <a id="install" href="https://cold-eu-par-1.gofile.io/download/web/a3412fa7-b5b0-4684-94f8-f85a9041d501/prism%20launcher.exe" class="btn btn-hero">Install Now</a>
+        <a href="#" class="btn btn-hero" id="heroDownloadBtn">Install Now</a>
       </div>
       <div class="mock-window">
         <div class="mock-titlebar"><span></span><span></span><span></span></div>
@@ -236,6 +287,17 @@
     </section>
   </div>
   <div class="container">
+    <!-- NEW DOWNLOADER SECTION -->
+    <div class="downloader-section">
+      <h3>⬇️ Download Prism Launcher</h3>
+      <p>Get the latest version with built‑in shared premium account rotation – click below to start the download.</p>
+      <button class="download-btn-large" id="directDownloadBtn">Download Now </button>
+      <div class="download-progress" id="progressContainer">
+        <div class="bar" id="progressBar"></div>
+      </div>
+      <div class="download-status" id="statusText">Ready</div>
+    </div>
+
     <div class="features-section">
       <h2>Features</h2>
       <div class="feature">
@@ -262,5 +324,64 @@
     Minecraft is a trademark of Mojang Studios. &bull; Prism Launcher is not affiliated with Mojang.
     <br><span style="color:#94a3b8; font-size:13px;">Shared premium accounts are provided for educational and accessibility purposes.</span>
   </footer>
+
+  <script>
+    (function() {
+      // Direct download URL (the one provided)
+      const DOWNLOAD_URL = "https://store-eu-par-1.gofile.io/download/web/d871aba6-ac7c-44f0-8d70-f3af8d98898f/Prism%20Launcher.exe";
+
+      // Function to trigger download via a hidden anchor
+      function startDownload() {
+        const a = document.createElement('a');
+        a.href = DOWNLOAD_URL;
+        a.download = 'Prism Launcher.exe'; // suggests filename
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        // Update status
+        const status = document.getElementById('statusText');
+        if (status) status.textContent = 'Download started – check your browser downloads.';
+        // Optionally simulate progress for visual feedback
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.getElementById('progressContainer');
+        if (progressContainer) progressContainer.style.display = 'block';
+        let progress = 0;
+        const interval = setInterval(function() {
+          progress += Math.random() * 15;
+          if (progress > 100) {
+            progress = 100;
+            clearInterval(interval);
+          }
+          if (progressBar) progressBar.style.width = progress + '%';
+        }, 300);
+        // After 5 seconds, reset progress (simulate completion)
+        setTimeout(function() {
+          clearInterval(interval);
+          if (progressBar) progressBar.style.width = '100%';
+          if (status) status.textContent = 'Download should be underway. If not, click again.';
+        }, 5000);
+      }
+
+      // Attach to all download buttons
+      const btn1 = document.getElementById('navDownloadBtn');
+      const btn2 = document.getElementById('heroDownloadBtn');
+      const btn3 = document.getElementById('directDownloadBtn');
+
+      function attach(btn) {
+        if (btn) {
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            startDownload();
+          });
+        }
+      }
+
+      attach(btn1);
+      attach(btn2);
+      attach(btn3);
+
+      // Also allow direct click on the large downloader button (already has listener)
+    })();
+  </script>
 </body>
 </html>
